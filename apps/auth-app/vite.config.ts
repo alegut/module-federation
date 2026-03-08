@@ -8,6 +8,7 @@ export default defineConfig({
     federation({
       name: 'auth_app',
       filename: 'remoteEntry.js',
+      manifest: true,
       dts: false,
       exposes: {
         './auth-app': './src/App.vue',

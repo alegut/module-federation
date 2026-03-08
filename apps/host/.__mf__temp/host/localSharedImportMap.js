@@ -48,7 +48,7 @@
                   entryGlobalName: "auth_app",
                   name: "auth_app",
                   type: "module",
-                  entry: "http://localhost:5001/remoteEntry.js",
+                  entry: "http://localhost:5001/mf-manifest.json",
                   shareScope: "default",
                 }
           ,
@@ -56,7 +56,7 @@
                   entryGlobalName: "dashboard",
                   name: "dashboard",
                   type: "module",
-                  entry: "http://localhost:5002/remoteEntry.js",
+                  entry: "http://localhost:5002/mf-manifest.json",
                   shareScope: "default",
                 }
           ,
@@ -64,7 +64,7 @@
                   entryGlobalName: "profile",
                   name: "profile",
                   type: "module",
-                  entry: "http://localhost:5003/remoteEntry.js",
+                  entry: "http://localhost:5003/mf-manifest.json",
                   shareScope: "default",
                 }
           

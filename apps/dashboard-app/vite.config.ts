@@ -9,6 +9,7 @@ export default defineConfig({
     federation({
       name: 'dashboard',
       filename: 'remoteEntry.js',
+      manifest: true,
       dts: false,
       exposes: {
         './dashboard-app': './src/App.vue',

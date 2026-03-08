@@ -1,7 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig, type Plugin, type PluginOption } from 'vite'
+import { defineConfig, type PluginOption } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { federation } from '@module-federation/vite'
+import { resolveRemotes } from './module-federation/remotes'
 
 export default defineConfig({
   plugins: [
@@ -9,29 +10,7 @@ export default defineConfig({
     federation({
       name: 'host',
       dts: false,
-      remotes: {
-        auth_app: {
-          type: 'module',
-          name: 'auth_app',
-          entry: 'http://localhost:5001/remoteEntry.js',
-          entryGlobalName: 'auth_app',
-          shareScope: 'default',
-        },
-        dashboard: {
-          type: 'module',
-          name: 'dashboard',
-          entry: 'http://localhost:5002/remoteEntry.js',
-          entryGlobalName: 'dashboard',
-          shareScope: 'default',
-        },
-        profile: {
-          type: 'module',
-          name: 'profile',
-          entry: 'http://localhost:5003/remoteEntry.js',
-          entryGlobalName: 'profile',
-          shareScope: 'default',
-        },
-      },
+      remotes: resolveRemotes(process.env.MF_ENV),
       filename: 'remoteEntry.js',
       shared: ['vue'],
       hostInitInjectLocation: 'html',

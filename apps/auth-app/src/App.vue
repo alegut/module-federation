@@ -12,5 +12,5 @@ const login = () => {
 
   <p v-if="authStore.user">Logged as {{ authStore.user.name }}</p>
 
-  <UIButton label="Login" @click="login" />
+  <UIButton v-if="!authStore.user" label="Login" @click="login" />
 </template>

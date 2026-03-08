@@ -7,8 +7,9 @@ export default defineConfig({
   plugins: [
     vue(),
     federation({
-      name: 'frofile',
+      name: 'profile',
       filename: 'remoteEntry.js',
+      manifest: true,
       dts: false,
       exposes: {
         './profile-app': './src/App.vue',
@@ -23,7 +24,7 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5002,
+    port: 5003,
     origin: 'http://localhost:5003',
   },
 })
