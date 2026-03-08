@@ -67,6 +67,14 @@
                   entry: "http://localhost:5003/mf-manifest.json",
                   shareScope: "default",
                 }
+          ,
+                {
+                  entryGlobalName: "ui",
+                  name: "ui",
+                  type: "module",
+                  entry: "http://localhost:5004/mf-manifest.json",
+                  shareScope: "default",
+                }
           
       ]
       export {
