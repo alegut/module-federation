@@ -13,7 +13,9 @@ export default defineConfig({
       exposes: {
         './Button': './src/components/Button.vue',
       },
-      shared: ['vue'],
+      shared: {
+        vue: { singleton: true },
+      },
     }) as unknown as PluginOption,
   ],
 

@@ -12,7 +12,9 @@ export default defineConfig({
       dts: false,
       remotes: resolveRemotes(process.env.MF_ENV),
       filename: 'remoteEntry.js',
-      shared: ['vue'],
+      shared: {
+        vue: { singleton: true },
+      },
       hostInitInjectLocation: 'html',
       bundleAllCSS: false,
       moduleParseTimeout: 10,

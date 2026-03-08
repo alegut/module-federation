@@ -15,7 +15,9 @@ export default defineConfig({
         './profile-app': './src/App.vue',
       },
 
-      shared: ['vue'],
+      shared: {
+        vue: { singleton: true },
+      },
     }),
   ],
   resolve: {
