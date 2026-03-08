@@ -1,19 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { authStore } from 'auth_app/auth-store'
+import { loadRemoteComponent } from '../../module-federation/loadRemote'
 
 const routes = [
   {
     path: '/auth',
-    component: () => import('auth_app/auth-app'),
+    component: loadRemoteComponent(() => import('auth_app/auth-app')),
   },
   {
     path: '/dashboard',
-    component: () => import('dashboard/dashboard-app'),
+    component: loadRemoteComponent(() => import('dashboard/dashboard-app')),
     meta: { requiresAuth: true },
   },
   {
     path: '/profile',
-    component: () => import('profile/profile-app'),
+    component: loadRemoteComponent(() => import('profile/profile-app')),
     meta: { requiresAuth: true },
   },
 ]
