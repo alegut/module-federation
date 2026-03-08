@@ -1,0 +1,18 @@
+{
+  "name": "vue-microfrontends",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "sed -i 's|import fse, { ensureDirSync, existsSync, writeFileSync } from \"fs-extra\";|import fse from \"fs-extra\";\\nconst { ensureDirSync, existsSync, writeFileSync } = fse;|' node_modules/@module-federation/dts-plugin/dist/esm/expose-rpc-DMhY1i8A.mjs 2>/dev/null || true"
+  },
+  "overrides": {
+    "vite": "^7.3.1"
+  },
+  "devDependencies": {
+    "@module-federation/vite": "^1.12.1",
+    "vite": "^7.3.1"
+  }
+}
