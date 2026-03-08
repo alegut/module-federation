@@ -14,7 +14,10 @@ export default defineConfig({
         './auth-app': './src/App.vue',
         './auth-store': './src/auth-store.ts',
       },
-      shared: ['vue'],
+      shared: {
+        vue: { singleton: true },
+        shared: { singleton: true },
+      },
     }),
   ],
 

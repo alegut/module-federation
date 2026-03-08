@@ -4,6 +4,11 @@
     import {loadShare} from "@module-federation/runtime";
     const importMap = {
       
+        "shared": async () => {
+          let pkg = await import("__mf__virtual/auth_app__prebuild__shared__prebuild__.js");
+            return pkg;
+        }
+      ,
         "vue": async () => {
           let pkg = await import("__mf__virtual/auth_app__prebuild__vue__prebuild__.js");
             return pkg;
@@ -12,6 +17,36 @@
     }
       const usedShared = {
       
+          "shared": {
+            name: "shared",
+            version: "0.0.1",
+            scope: ["default"],
+            loaded: false,
+            from: "auth_app",
+            async get () {
+              if (false) {
+                throw new Error(`Shared module '${"shared"}' must be provided by host`);
+              }
+              usedShared["shared"].loaded = true
+              const {"shared": pkgDynamicImport} = importMap
+              const res = await pkgDynamicImport()
+              const exportModule = {...res}
+              // All npm packages pre-built by vite will be converted to esm
+              Object.defineProperty(exportModule, "__esModule", {
+                value: true,
+                enumerable: false
+              })
+              return function () {
+                return exportModule
+              }
+            },
+            shareConfig: {
+              singleton: true,
+              requiredVersion: "^0.0.1",
+              
+            }
+          }
+        ,
           "vue": {
             name: "vue",
             version: "3.5.29",
@@ -36,7 +71,7 @@
               }
             },
             shareConfig: {
-              singleton: false,
+              singleton: true,
               requiredVersion: "^3.5.29",
               
             }

@@ -14,16 +14,10 @@ export default defineConfig({
       exposes: {
         './dashboard-app': './src/App.vue',
       },
-      remotes: {
-        auth_app: {
-          type: 'module',
-          name: 'auth_app',
-          entry: 'http://localhost:5001/remoteEntry.js',
-          entryGlobalName: 'auth_app',
-          shareScope: 'default',
-        },
+      shared: {
+        vue: { singleton: true },
+        shared: { singleton: true },
       },
-      shared: ['vue'],
     }),
   ],
   resolve: {

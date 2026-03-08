@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { authStore } from 'auth_app/auth-store'
+import { authStore } from 'shared'
 import { UIButton } from 'ui-library'
 import AnalyticsWidget from './widgets/AnalyticsWidget.vue'
 import RevenueWidget from './widgets/RevenueWidget.vue'
