@@ -13,9 +13,11 @@ export default defineConfig({
       dts: false,
       exposes: {
         './dashboard-app': './src/App.vue',
+        './summary-widget': './src/widgets/summary-widget.vue',
       },
       shared: {
         vue: { singleton: true },
+        shared: { singleton: true },
       },
     }),
   ],

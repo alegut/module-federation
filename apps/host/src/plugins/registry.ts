@@ -14,12 +14,6 @@ export const pluginRegistry: PluginDefinition[] = [
     module: './widget',
     slot: 'header:right',
   },
-  {
-    id: 'dashboard-summary',
-    remote: 'dashboard',
-    module: './summary-widget',
-    slot: 'dashboard:top',
-  },
 ]
 
 export const getPluginsForSlot = (slot: PluginSlotName): PluginDefinition[] =>

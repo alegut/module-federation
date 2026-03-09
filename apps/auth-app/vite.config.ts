@@ -16,6 +16,7 @@ export default defineConfig({
       },
       shared: {
         vue: { singleton: true },
+        shared: { singleton: true },
       },
     }),
   ],

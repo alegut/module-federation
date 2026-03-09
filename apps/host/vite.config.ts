@@ -14,6 +14,7 @@ export default defineConfig({
       filename: 'remoteEntry.js',
       shared: {
         vue: { singleton: true },
+        shared: { singleton: true },
       },
       hostInitInjectLocation: 'html',
       bundleAllCSS: false,

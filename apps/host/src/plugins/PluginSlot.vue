@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import type { PluginSlotName } from './slots'
 import { getPluginsForSlot } from './registry'
+import { loadPlugin } from './loadPlugin'
 
 const props = defineProps<{
   name: PluginSlotName
@@ -12,8 +13,10 @@ const plugins = computed(() => getPluginsForSlot(props.name))
 
 <template>
   <div class="plugin-slot" :data-slot="name">
-    <div v-for="plugin in plugins" :key="plugin.id">
-      {{ plugin.id }}
-    </div>
+    <component
+      v-for="plugin in plugins"
+      :is="loadPlugin(plugin.remote, plugin.module)"
+      :key="plugin.id"
+    />
   </div>
 </template>

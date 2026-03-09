@@ -30,22 +30,25 @@ const remote = (name: string, entry: string): RemoteConfig => ({
 
 const registry: Record<string, RemotesRegistry> = {
   dev: {
-    auth_app: remote('auth_app', 'http://localhost:5001/mf-manifest.json'),
-    dashboard: remote('dashboard', 'http://localhost:5002/mf-manifest.json'),
-    profile:   remote('profile',  'http://localhost:5003/mf-manifest.json'),
-    ui:        remote('ui',       'http://localhost:5004/mf-manifest.json'),
+    auth_app:      remote('auth_app',      'http://localhost:5001/mf-manifest.json'),
+    dashboard:     remote('dashboard',     'http://localhost:5002/mf-manifest.json'),
+    profile:       remote('profile',       'http://localhost:5003/mf-manifest.json'),
+    ui:            remote('ui',            'http://localhost:5004/mf-manifest.json'),
+    notifications: remote('notifications', 'http://localhost:5005/mf-manifest.json'),
   },
   staging: {
-    auth_app: remote('auth_app', 'https://auth.staging.example.com/latest/mf-manifest.json'),
-    dashboard: remote('dashboard', 'https://dashboard.staging.example.com/latest/mf-manifest.json'),
-    profile:   remote('profile',  'https://profile.staging.example.com/latest/mf-manifest.json'),
-    ui:        remote('ui',       'https://ui.staging.example.com/latest/mf-manifest.json'),
+    auth_app:      remote('auth_app',      'https://auth.staging.example.com/latest/mf-manifest.json'),
+    dashboard:     remote('dashboard',     'https://dashboard.staging.example.com/latest/mf-manifest.json'),
+    profile:       remote('profile',       'https://profile.staging.example.com/latest/mf-manifest.json'),
+    ui:            remote('ui',            'https://ui.staging.example.com/latest/mf-manifest.json'),
+    notifications: remote('notifications', 'https://notifications.staging.example.com/latest/mf-manifest.json'),
   },
   prod: {
-    auth_app: remote('auth_app', 'https://auth.example.com/latest/mf-manifest.json'),
-    dashboard: remote('dashboard', 'https://dashboard.example.com/latest/mf-manifest.json'),
-    profile:   remote('profile',  'https://profile.example.com/latest/mf-manifest.json'),
-    ui:        remote('ui',       'https://ui.example.com/latest/mf-manifest.json'),
+    auth_app:      remote('auth_app',      'https://auth.example.com/latest/mf-manifest.json'),
+    dashboard:     remote('dashboard',     'https://dashboard.example.com/latest/mf-manifest.json'),
+    profile:       remote('profile',       'https://profile.example.com/latest/mf-manifest.json'),
+    ui:            remote('ui',            'https://ui.example.com/latest/mf-manifest.json'),
+    notifications: remote('notifications', 'https://notifications.example.com/latest/mf-manifest.json'),
   },
 }
 
