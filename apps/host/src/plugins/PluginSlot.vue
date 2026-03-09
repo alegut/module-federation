@@ -15,7 +15,7 @@ const plugins = computed(() => getPluginsForSlot(props.name))
   <div class="plugin-slot" :data-slot="name">
     <component
       v-for="plugin in plugins"
-      :is="loadPlugin(plugin.remote, plugin.module)"
+      :is="loadPlugin(plugin.id, plugin.remote, plugin.module)"
       :key="plugin.id"
     />
   </div>
