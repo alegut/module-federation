@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import PluginSlot from './plugins/PluginSlot.vue'
+import { useFeatureFlags } from './feature-flags/useFeatureFlags'
+
+const { getAllFlags } = useFeatureFlags()
+const featureFlags = getAllFlags()
 </script>
 
 <template>
@@ -22,6 +26,12 @@ import PluginSlot from './plugins/PluginSlot.vue'
     <main>
       <RouterView />
     </main>
+
+    <!-- DEBUG: feature flags — remove before prod -->
+    <pre style="position:fixed;bottom:8px;right:8px;background:#1e1e1e;color:#d4d4d4;font-size:11px;padding:8px 12px;border-radius:6px;margin:0;z-index:9999">
+<b>feature flags</b>
+<span v-for="(val, key) in featureFlags" :key="key">{{ key }}: {{ val }}
+</span></pre>
   </div>
 </template>
 
